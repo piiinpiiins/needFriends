@@ -153,3 +153,9 @@ OPENAI_API_KEY=sk-...
 - macOS 12 (Monterey) 以上
 - Node.js 20+（開發用）
 - OpenAI API Key（OCR 功能需要）
+
+## 支持我們
+
+如果你覺得這個專案有幫助，歡迎請我喝杯咖啡 ☕
+
+<a href="https://buymeacoffee.com/apinrece" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
