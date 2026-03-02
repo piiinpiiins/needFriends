@@ -60,6 +60,7 @@ async function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
+    icon: path.join(__dirname, '../public/icon.icns'),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,

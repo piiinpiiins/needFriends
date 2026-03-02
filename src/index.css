@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --fg: #111111;
-  --muted: #5a5a5a;
-  --muted2: #8a8a8a;
-  --border: #111111;
-  --card-border: rgba(0, 0, 0, 0.15);
+  --bg: #fefbf0;
+  --fg: #1a1a1a;
+  --muted: #7a6f5a;
+  --muted2: #a09580;
+  --border: #1a1a1a;
+  --card-border: rgba(120, 100, 50, 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0a0a0a;
-    --fg: #f2f2f2;
-    --muted: #b8b8b8;
-    --muted2: #909090;
-    --border: #f2f2f2;
-    --card-border: rgba(255, 255, 255, 0.15);
+    --bg: #12100a;
+    --fg: #f0ead8;
+    --muted: #c0b898;
+    --muted2: #908870;
+    --border: #f0ead8;
+    --card-border: rgba(200, 180, 120, 0.18);
   }
 }
 
@@ -49,4 +49,21 @@ a:hover {
 
 input[type="range"] {
   accent-color: var(--fg);
+}
+
+/* Cropperjs theme overrides */
+.cropper-view-box {
+  outline: 1px solid var(--fg);
+  outline-color: rgba(255, 255, 255, 0.75);
+}
+
+.cropper-line,
+.cropper-point {
+  background-color: var(--fg);
+}
+
+.cropper-point {
+  opacity: 0.9;
+  width: 8px !important;
+  height: 8px !important;
 }

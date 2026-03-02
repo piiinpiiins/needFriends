@@ -37,14 +37,10 @@ export async function extractCardData(imageBlob: Blob): Promise<OCRResult> {
     }),
   });
 
-  if (!response.ok) {
-    throw new Error(`OCR 請求失敗: ${response.status}`);
-  }
-
   const result: OCRResponse = await response.json();
 
-  if (!result.success || !result.data) {
-    throw new Error(result.error || 'OCR 辨識失敗');
+  if (!response.ok || !result.success || !result.data) {
+    throw new Error(result.error || `OCR 請求失敗: ${response.status}`);
   }
 
   return result.data;

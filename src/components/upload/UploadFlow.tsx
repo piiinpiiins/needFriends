@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { DropZone } from './DropZone';
 import { ImagePreview } from './ImagePreview';
 import { ImageCropper } from './ImageCropper';
@@ -25,6 +25,12 @@ export function UploadFlow({ onSave, onCancel, existingTags = [] }: UploadFlowPr
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const { extract, isProcessing, error: ocrError } = useOCR();
+
+  // Stable URL for cropped image preview (avoid creating new object URLs in render)
+  const croppedPreviewUrl = useMemo(
+    () => (croppedBlob ? URL.createObjectURL(croppedBlob) : null),
+    [croppedBlob],
+  );
 
   const handleImageSelected = useCallback((file: File) => {
     setOriginalFile(file);
@@ -150,16 +156,29 @@ export function UploadFlow({ onSave, onCancel, existingTags = [] }: UploadFlowPr
       )}
 
       {step === 'review' && extractedData && (
-        <div>
-          {saveError && (
-            <p className="text-red-500 text-[12px] mb-3">{saveError}</p>
+        <div className="flex gap-6 items-start">
+          {/* Image preview */}
+          {previewUrl && (
+            <div className="shrink-0 w-[280px]">
+              <img
+                src={croppedPreviewUrl ?? previewUrl}
+                alt="名片預覽"
+                className="w-full rounded-md border border-[var(--card-border)]"
+              />
+            </div>
           )}
-          <CardForm
-            initialData={extractedData}
-            onSave={handleSave}
-            onCancel={onCancel}
-            existingTags={existingTags}
-          />
+          {/* Form */}
+          <div className="flex-1 min-w-0">
+            {saveError && (
+              <p className="text-red-500 text-[12px] mb-3">{saveError}</p>
+            )}
+            <CardForm
+              initialData={extractedData}
+              onSave={handleSave}
+              onCancel={onCancel}
+              existingTags={existingTags}
+            />
+          </div>
         </div>
       )}
     </div>
